@@ -1,0 +1,42 @@
+/* HERO SLIDER */
+
+const slides = document.querySelectorAll('.slide');
+let currentSlide = 0;
+
+setInterval(() => {
+
+```
+slides[currentSlide].classList.remove('active');
+
+currentSlide++;
+
+if(currentSlide >= slides.length){
+    currentSlide = 0;
+}
+
+slides[currentSlide].classList.add('active');
+```
+
+}, 5000);
+
+/* READ MORE BUTTON */
+
+const btn = document.getElementById("readMoreBtn");
+
+if(btn){
+
+btn.addEventListener("click", function(){
+
+const history = document.getElementById("fullHistory");
+
+if(history.style.display === "block"){
+history.style.display = "none";
+btn.innerHTML = "Read More";
+}else{
+history.style.display = "block";
+btn.innerHTML = "Show Less";
+}
+
+});
+
+}
